@@ -1,5 +1,6 @@
-@testable import BrightDigitSite
 import XCTest
+
+@testable import BrightDigitSite
 
 internal final class StringTests: XCTestCase {
   internal func testFixEmojis() {
