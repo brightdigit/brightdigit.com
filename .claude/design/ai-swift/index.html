@@ -377,7 +377,7 @@ html { scroll-behavior: smooth; }
     <div class="part-head">
       <span class="eyebrow">How this maps to the build</span>
       <h2>Content in Markdown, skin in code</h2>
-      <p>Nothing here is built yet. Once a direction and the copy are picked, this is the smallest implementation.</p>
+      <p>Nothing here is built yet. Once a direction and the copy are picked, this is the smallest implementation, including the tracking it should ship with.</p>
     </div>
     <div class="build">
       <div class="note"><b>Content</b><p><code>Content/ai-consulting.md</code> holds the offer, packages, development-teams track, FAQ, and CTA as front matter plus a Markdown body. The redesign re-skins the page and leaves this content untouched.</p></div>
@@ -385,6 +385,18 @@ html { scroll-behavior: smooth; }
       <div class="note"><b>Components</b><p>Add a page builder and a package-card component for Direction B. Testimonials reuse the <code>Testimonial</code> data the home page already uses.</p></div>
       <div class="note"><b>Styling</b><p>Add one <code>body#ai-consulting</code> block to <code>styles.css</code>, built from the existing <code>.button</code>/<code>btn</code> and <code>bellow-*</code> tokens.</p></div>
       <div class="note"><b>Links</b><p>Nav: add an explicit <code>Link</code> in <code>HeaderComponent</code>. Services: add a banner component above <code>Services.Boxes</code>.</p></div>
+    </div>
+    <div class="part-head" style="margin-top:12px">
+      <span class="eyebrow">Measurement</span>
+      <h3 style="font-size:22px">Ship the page with tracking, not an A/B test</h3>
+      <p>Traffic will be too low for a split test to mean anything. Roughly 1,100 visitors per version are needed to tell a 2% booking rate from 4%. Instead, measure from day one, ask on every call, and change one thing at a time.</p>
+    </div>
+    <div class="build">
+      <div class="note"><b>Event 1 · Book Call click</b><p>Add <code>Strings.Plausible.bookCallEventClass = "plausible-event-name=Book+Call"</code> to every "Book a free 30-minute call" button. Add a position property as a second class, <code>plausible-event-position=hero</code> (or <code>band</code>, <code>audit</code>, <code>callout</code>), so you can see which button gets used.</p></div>
+      <div class="note"><b>Event 2 · Contact submit</b><p>Put <code>plausible-event-name=Contact+Submit</code> on the <code>/contact-us</code> form's submit button. This follows the existing <code>newsletterSignupEventClass</code> pattern. It counts all submissions, not just AI ones. Compare it against Book Call clicks to see roughly how many clicks turn into submissions.</p></div>
+      <div class="note"><b>Plausible setup</b><p>Add custom-event goals for <code>Book Call</code> and <code>Contact Submit</code>, plus a pageview goal for <code>/ai-consulting</code>. No new script is needed: <code>Node+Head.swift</code> already loads <code>script.tagged-events.js</code>. If your Plausible plan includes funnels, add one for page → Book Call → Contact Submit. <span class="confirm">confirm plan</span></p></div>
+      <div class="note"><b>Ask on every call</b><p>Two questions: "What made you reach out?" and "What almost stopped you?" Log the answers next to the date. At this volume they'll tell you more than the numbers.</p></div>
+      <div class="note"><b>One change at a time</b><p>Run O1 for about a month, then O2, and log the dates of each switch. Change nothing else during a run. Revisit a real A/B test with Netlify split testing (two branches) only once the page gets steady traffic. The offer headline is the first thing to test.</p></div>
     </div>
   </section>
 
