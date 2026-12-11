@@ -89,3 +89,4 @@ rather than leaving both.
 - Current-site mockups are LIGHT ONLY — the live site has no dark mode; dark mode exists only in the redesign (Highlighter Editorial: #1A1A16 on #FCFCFA, #F8ED2F highlighter, 12px cards, fonts unchanged).
 - #184 pricing (Leo, 2026-12-11, supersedes 2026-11-23): lead with a free 30-minute intro call; show the audit only at a clearly temporary founding-client rate for the first [N] audits; no regular prices published until 2–3 audits are delivered; other packages 'quoted after the audit'.
 - #184 audience (Leo, 2026-11-23): the AI offer is for ANY business (AI workflows/tools + strategy/readiness), with Swift/Apple app teams as one optional track — don't infer a Swift-only audience from the 'AI + Swift' issue title.
+- #184 journey (Leo, 2026-12-11): free 30-min call → paid audit (written report) → implementation (bigger, quoted from audit) → optional monthly advisor; audit fee is NOT credited toward implementation.

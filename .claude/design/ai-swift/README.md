@@ -16,6 +16,8 @@ The board contains:
 
 The board is an Artifact page body: the publish step wraps it in a document skeleton. To view it locally, wrap it in `<html><body>…</body></html>`.
 
+Client journey (Leo, 2026-12-11): free 30-minute call → paid audit (written report + readout meeting) → implementation (larger, quoted from the audit) → optional monthly advisor. The audit fee is not credited toward implementation.
+
 ## Honesty rules applied
 - Fonts are Oxygen, Cardo and Oxygen Mono only. There is no hero video and no player chrome; episode embeds are labeled slots.
 - Testimonials are verbatim substrings of `Sources/BrightDigitSite/Testimonials/Testimonial+*.swift`. The one shortened quote (Jody Burgess) marks its cut with ` … `.

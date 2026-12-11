@@ -128,6 +128,18 @@ section.part { margin-top: 72px; display: grid; gap: 20px; scroll-margin-top: 16
 .cs.b .tier.lead { border-color: #f9ed32; background: #fdfbd6; }
 .cs .lim { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: #000; color: #fff; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
 .hx .lim { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: var(--y); color: #1A1A16; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
+.cs .journey { list-style: none; margin: 20px 0 8px; padding: 0; display: grid; gap: 10px; counter-reset: j; }
+@container site (min-width: 760px) { .cs .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cs .journey li { counter-increment: j; background: #f3f4f6; border-radius: 8px; padding: 12px 14px; font-size: 13px; display: grid; gap: 4px; align-content: start; }
+.cs .journey li::before { content: counter(j); font-weight: 700; background: #f9ed32; border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; font-size: 13px; }
+.cs .journey li.free { background: #fdfbd6; outline: 2px solid #f9ed32; }
+.cs .journey b { font-size: 15px; }
+.cs .journey small { color: #4b5563; font-family: var(--mono); font-size: 11px; }
+.hx .jrn { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; counter-reset: j; font-size: 13px; }
+@container site (min-width: 760px) { .hx .jrn { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hx .jrn li { counter-increment: j; border-top: 2px solid var(--l); padding-top: 8px; color: var(--m); }
+.hx .jrn li::before { content: "0" counter(j); display: block; font-family: var(--mono); font-size: 11px; color: var(--m); }
+.hx .jrn b { color: var(--f); }
 .cs.b .tier .k { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #958e1e; }
 .cs.b .tier h3 { font-size: 20px; }
 .cs.b .tier p { margin: 0; font-size: 14px; }
@@ -279,7 +291,7 @@ html { scroll-behavior: smooth; }
     <div class="part-head">
       <span class="eyebrow">Direction B <span class="tag">Recommended</span></span>
       <h2>Pricing table</h2>
-      <p>The hero comes first, then the three packages side by side and the app-teams track. After that come who it's for, proof, the FAQ, and the CTA again. The section order maps one-to-one onto Markdown front matter (a <code>packages:</code> list and a <code>faq:</code> list), so the redesign only has to re-skin it.</p>
+      <p>The hero comes first, then a numbered "How it works" strip (free call → audit → implementation → optional advisor), then steps 2–4 as cards and the app-teams track. After that come who it's for, proof, the FAQ, and the CTA again. The section order maps one-to-one onto Markdown front matter (a <code>packages:</code> list and a <code>faq:</code> list), so the redesign only has to re-skin it.</p>
     </div>
     <div class="pair">
       <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>brightdigit.com/ai-consulting · desktop</span></div><div class="screen" data-mock="b"></div></div>
@@ -382,7 +394,8 @@ html { scroll-behavior: smooth; }
       <ul>
         <li><b>Layout:</b> Direction B, the pricing table. Buyers can compare the packages side by side, and the sections map straight onto front matter.</li>
         <li><b>Offer:</b> O1, "scattered AI experiments into tools, workflows, and a plan."</li>
-        <li><b>Packages:</b> L1, which runs AI Readiness Audit → Team AI Setup → Ongoing AI Advisor. Apple-platform app teams get a separate track.</li>
+        <li><b>Journey:</b> Free call → Audit (a written report and a readout meeting) → Implementation (quoted from the audit) → Advisor (optional). The audit fee isn't credited toward implementation (J1).</li>
+        <li><b>Packages:</b> L1, which runs AI Readiness Audit → Implementation → Ongoing AI Advisor. Apple-platform app teams get a separate track.</li>
         <li><b>Pricing:</b> Lead with a free 30-minute call, and show the audit only at a temporary founding-client rate for the first [N] audits (R1). Audit effort scales with team size and the market is new, so publish a regular price only after 2–3 audits are delivered. The later packages depend on what the audit finds, so they're quoted after it.</li>
         <li><b>CTA:</b> "Book a free 30-minute call" (C1), which goes to the existing contact form for now. Add a booking tool once calls start coming in.</li>
         <li><b>Slug and nav:</b> <code>/ai-consulting</code>, with "AI Consulting" in the nav.</li>
@@ -421,11 +434,19 @@ html { scroll-behavior: smooth; }
         <h1>Practical.<br>Planned.<br>Team-wide.</h1>
         <p>I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use.</p>
       </header>
+      <h2 style="font-size:18px;font-weight:400;margin:0">How it works</h2>
+      <ol class="journey" aria-label="How it works">
+        <li class="free"><b>Free call</b>30 minutes to see if we're a fit.<small>Free</small></li>
+        <li><b>Audit</b>A written report, walked through in a readout meeting.<small>1–2 weeks · founding rate</small></li>
+        <li><b>Implementation</b>I set up the tools and workflows the report recommends.<small>Quoted from the audit</small></li>
+        <li><b>Advisor</b>Monthly check-ins as the tools change.<small>Optional</small></li>
+      </ol>
       <section class="service">
         <div class="slot">image slot</div>
         <div>
+          <p class="meta" style="margin:0 0 4px">Step 2 · Audit</p>
           <h2><i></i>AI Readiness Audit <span class="lim">Limited</span></h2>
-          <p>A written plan for how your business should use AI. It covers what your team already uses, where your data lives, the risks, and the first moves, ranked.</p>
+          <p>You get a written report: what you use today, where your data lives, the risks, a draft usage policy, and ranked next steps, walked through in a readout meeting.</p>
           <p class="meta">1–2 weeks · Founding-client rate: <span class="price">$[X,XXX]</span> for the first [N] audits</p>
           <footer><span></span><a class="btn">Book a free 30-minute call</a></footer>
         </div>
@@ -433,15 +454,17 @@ html { scroll-behavior: smooth; }
       <section class="service">
         <div class="slot">image slot</div>
         <div>
-          <h2><i></i>Team AI Setup</h2>
-          <p>The right tools configured, shared assistants for two or three real workflows, a usage guide, and hands-on training for your team.</p>
-          <p class="meta">3–4 weeks · Quoted after the audit</p>
+          <p class="meta" style="margin:0 0 4px">Step 3 · Implementation</p>
+          <h2><i></i>Implementation: team AI setup</h2>
+          <p>The tools the report recommends, configured, shared assistants for two or three real workflows, a usage guide, and hands-on training for your team.</p>
+          <p class="meta">3–4 weeks · Quoted from the audit</p>
           <footer><span></span><a class="btn">Book a free 30-minute call</a></footer>
         </div>
       </section>
       <section class="service">
         <div class="slot">image slot</div>
         <div>
+          <p class="meta" style="margin:0 0 4px">Step 4 · Optional</p>
           <h2><i></i>Ongoing AI Advisor</h2>
           <p>Monthly check-ins, reviews of new tools before you buy them, and guides kept current as the tools change.</p>
           <p class="meta">Monthly · Quoted after the audit</p>
@@ -470,27 +493,34 @@ html { scroll-behavior: smooth; }
           <div><a class="btn">Book a free 30-minute call</a></div>
         </div>
       </section>
-      <h2 class="sec">Packages</h2>
+      <h2 class="sec">How it works</h2>
+      <ol class="journey" aria-label="How it works">
+        <li class="free"><b>Free call</b>30 minutes to see if we're a fit.<small>Free</small></li>
+        <li><b>Audit</b>A written report, walked through in a readout meeting.<small>1–2 weeks · founding rate</small></li>
+        <li><b>Implementation</b>I set up the tools and workflows the report recommends.<small>Quoted from the audit</small></li>
+        <li><b>Advisor</b>Monthly check-ins as the tools change.<small>Optional</small></li>
+      </ol>
+      <h2 class="sec">After the call</h2>
       <div class="tiers">
         <div class="tier lead">
-          <span class="k">Start here <span class="lim">Limited</span></span>
+          <span class="k">Step 2 · Audit <span class="lim">Limited</span></span>
           <h3>AI Readiness Audit</h3>
-          <p>A written plan for how your business should use AI.</p>
+          <p>A written report on how your business should use AI, walked through in a readout meeting.</p>
           <ul><li>Team interviews and an inventory of the AI you already use</li><li>Where your data lives, and the risks</li><li>A draft usage policy and ranked first moves</li></ul>
           <div class="facts"><span>1–2 weeks</span><span><span class="price">$[X,XXX]</span> founding rate</span></div>
           <p class="meta">Founding-client rate for the first [N] audits.</p>
           <a class="btn wide">Start with an audit</a>
         </div>
         <div class="tier">
-          <span class="k">Set up</span>
-          <h3>Team AI Setup</h3>
-          <p>AI your team actually uses every day.</p>
+          <span class="k">Step 3 · Implementation</span>
+          <h3>Implementation</h3>
+          <p>I set up what the report recommends, so your team uses AI every day.</p>
           <ul><li>Tools chosen and configured</li><li>Shared assistants for 2–3 real workflows</li><li>Usage guide and hands-on training</li></ul>
-          <div class="facts"><span>3–4 weeks</span><span>Quoted after the audit</span></div>
+          <div class="facts"><span>3–4 weeks</span><span>Quoted from the audit</span></div>
           <a class="btn wide">Book a free call</a>
         </div>
         <div class="tier">
-          <span class="k">Keep current</span>
+          <span class="k">Step 4 · Optional</span>
           <h3>Ongoing AI Advisor</h3>
           <p>A steady hand as the tools change.</p>
           <ul><li>Monthly check-ins</li><li>New tools reviewed before you buy</li><li>Guides and policy kept current</li></ul>
@@ -524,8 +554,9 @@ html { scroll-behavior: smooth; }
       </div>
       <h2 class="sec">Questions</h2>
       <details open><summary>Do we need technical staff?</summary><p>No. The audit and setup are built for teams without developers.</p></details>
+      <details><summary>Do I have to do the implementation with you?</summary><p>No. The report is yours to act on, with me or on your own.</p></details>
       <details><summary>We already use ChatGPT. Is this still useful?</summary><p>Yes. Most teams do. The audit starts from what you already use.</p></details>
-      <details><summary>How is pricing set?</summary><p>Start with a free 30-minute call. The first [N] audits are at a founding-client rate. Setup and the advisor are quoted from what the audit finds, agreed before work starts.</p></details>
+      <details><summary>How is pricing set?</summary><p>Start with a free 30-minute call. The first [N] audits are at a founding-client rate. Implementation and the advisor are quoted from what the audit finds, agreed before work starts.</p></details>
       <div class="band"><h2>Tell me how your team uses AI today. I'll tell you where to start.</h2><a class="btn">Book a free 30-minute call</a></div>
     </main>
     <slot-footer></slot-footer>
@@ -542,11 +573,12 @@ html { scroll-behavior: smooth; }
         <p class="dek">I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use.</p>
         <h2>Where businesses get stuck</h2>
         <p>Someone pastes customer details into a chatbot. Someone else pays for a second AI subscription. A third person writes a great prompt that nobody else ever sees. None of it is written down, and the business can't tell what's working or what's risky.</p>
-        <h2>How the work runs</h2>
+        <h2>How it works</h2>
         <ol class="steps">
-          <li><div><b>Audit, 1–2 weeks</b>A written plan: what you use, where your data lives, the risks, and the first moves. Founding-client rate: <span class="price">$[X,XXX]</span> for the first [N] audits.</div></li>
-          <li><div><b>Setup, 3–4 weeks</b>Tools configured, shared assistants for real workflows, a usage guide, and training. Quoted after the audit.</div></li>
-          <li><div><b>Advisor, monthly</b>Check-ins and updates as the tools change. Quoted after the audit.</div></li>
+          <li><div><b>Free call, 30 minutes</b>We see whether it's a fit. Free, with no obligation.</div></li>
+          <li><div><b>Audit, 1–2 weeks</b>You get a written report: what you use today, where your data lives, the risks, a draft usage policy, and ranked next steps, walked through in a readout meeting. Founding-client rate: <span class="price">$[X,XXX]</span> for the first [N] audits.</div></li>
+          <li><div><b>Implementation, 3–4 weeks</b>I set up the tools and workflows the report recommends: shared assistants, a usage guide, and training. Quoted from the audit.</div></li>
+          <li><div><b>Advisor, optional</b>Monthly check-ins as the tools change. Quoted from the audit.</div></li>
         </ol>
         <h2>Hear how I think about it</h2>
         <div class="epcard"><div class="slot">YouTube player slot · 16:9 · vendor iframe</div><h3>Everyone Thinks They're Good at Prompting · episode 208</h3><p>Joe Fabisevich on work slop, and why prompting is a communication skill.</p></div>
@@ -573,10 +605,11 @@ html { scroll-behavior: smooth; }
         <p class="lede">I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use. Start with a free 30-minute call. Fixed scope and price, agreed before work starts.</p>
         <a class="ybtn">Book a free 30-minute call</a>
       </div>
+      <ol class="jrn"><li><b><span class="hl">Free call</span></b><br>30 minutes, to see if we're a fit</li><li><b>Audit</b><br>a written report</li><li><b>Implementation</b><br>what the report recommends</li><li><b>Advisor</b><br>optional, monthly</li></ol>
       <div class="cards">
-        <div class="card"><div class="mono">Start here <span class="lim">Limited</span></div><h3>AI Readiness Audit</h3><p>A written plan for how your business should use AI.</p><div class="f"><span>1–2 wks</span><span>$[X,XXX] founding rate</span></div></div>
-        <div class="card"><div class="mono">Set up</div><h3>Team AI Setup</h3><p>AI your team actually uses every day.</p><div class="f"><span>3–4 wks</span><span>quoted after audit</span></div></div>
-        <div class="card"><div class="mono">Keep current</div><h3>Ongoing AI Advisor</h3><p>A steady hand as the tools change.</p><div class="f"><span>monthly</span><span>quoted after audit</span></div></div>
+        <div class="card"><div class="mono">Step 2 · Audit <span class="lim">Limited</span></div><h3>AI Readiness Audit</h3><p>A written report, walked through in a readout meeting.</p><div class="f"><span>1–2 wks</span><span>$[X,XXX] founding rate</span></div></div>
+        <div class="card"><div class="mono">Step 3</div><h3>Implementation</h3><p>What the report recommends, set up for your team.</p><div class="f"><span>3–4 wks</span><span>quoted from audit</span></div></div>
+        <div class="card"><div class="mono">Step 4 · Optional</div><h3>Ongoing AI Advisor</h3><p>A steady hand as the tools change.</p><div class="f"><span>monthly</span><span>quoted after audit</span></div></div>
       </div>
       <div class="trk"><b>Have an iPhone, iPad, or Mac app?</b> The same audit, plus coding agents for your developers and an AI feature pilot, from a Swift developer.</div>
       <figure>
@@ -609,6 +642,9 @@ document.querySelectorAll("img[data-logo]").forEach(i => { i.src = LOGO; });
 const PH = s => `<span class="ph">${s}</span>`;
 const CF = '<span class="confirm">confirm</span>';
 const GROUPS = [
+  { id: "journey", title: "Client journey", decided: true, note: "Decided 2026-12-11.", options: [
+    { id: "J1", label: "Call → Audit → Implementation → Advisor", rec: true, text: "A free 30-minute call to check fit. A paid audit that delivers a written report and a readout meeting. Implementation, the larger engagement, quoted from the audit. An optional monthly advisor. The audit fee is not credited toward implementation." },
+  ]},
   { id: "role", title: "Swift's role", decided: true, note: "Decided 2026-11-23: the offer is for any business, and Swift is one track.", options: [
     { id: "T1", label: "One track of several", rec: true, text: "A general AI offer for any business, with an optional track for Apple-platform app teams. Leo's Swift work is still proof that he ships real software." },
   ]},
@@ -623,18 +659,18 @@ const GROUPS = [
     { id: "R1", label: "Free intro call + founding-client audit rate", rec: true, text: "Lead with a free 30-minute call. The audit shows a clearly temporary founding-client rate for the first [N] audits. No regular price is published until 2–3 audits are delivered, because audit effort scales with team size and this market is new to Leo. Everything after the audit is “quoted after the audit”." },
   ]},
   { id: "lineup", title: "Package lineup", note: "Only the entry package is priced. Timelines are suggestions.", options: [
-    { id: "L1", label: "Audit → Setup → Advisor", rec: true, html: `<div class="lineup">
-      <div class="pkg"><b>AI Readiness Audit</b>Team interviews, an inventory of the AI already in use (including unofficial use), where the data lives, the risks, a draft usage policy, and a written plan with the first moves ranked.<br><small>1–2 weeks · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
-      <div class="pkg"><b>Team AI Setup</b>Tools chosen and configured, shared assistants and prompts for 2–3 real workflows, guardrails and a usage guide, and hands-on training.<br><small>3–4 weeks · quoted after the audit</small></div>
-      <div class="pkg"><b>Ongoing AI Advisor</b>Monthly check-ins, new tools reviewed before you buy them, and guides kept current.<br><small>monthly · quoted after the audit</small></div></div>`,
-      md: "AI Readiness Audit (1–2 wks, founding rate $[X,XXX] for the first [N]) → Team AI Setup (3–4 wks, quoted after the audit) → Ongoing AI Advisor (monthly, quoted after the audit)" },
+    { id: "L1", label: "Audit → Implementation → Advisor", rec: true, html: `<div class="lineup">
+      <div class="pkg"><b>AI Readiness Audit</b>After a free call. Team interviews and an inventory of the AI already in use (including unofficial use). The deliverable is a written report covering where the data lives, the risks, a draft usage policy, and ranked next steps, walked through in a readout meeting.<br><small>1–2 weeks · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
+      <div class="pkg"><b>Implementation</b>What the report recommends: tools chosen and configured, shared assistants and prompts for 2–3 real workflows, guardrails and a usage guide, and hands-on training.<br><small>3–4 weeks · quoted from the audit</small></div>
+      <div class="pkg"><b>Ongoing AI Advisor (optional)</b>Monthly check-ins, new tools reviewed before you buy them, and guides kept current.<br><small>monthly · quoted after the audit</small></div></div>`,
+      md: "Free call → AI Readiness Audit (1–2 wks, founding rate $[X,XXX] for the first [N]) → Implementation (3–4 wks, quoted from the audit) → Ongoing AI Advisor (optional, monthly)" },
     { id: "L2", label: "Workshop → Build → Advisor", html: `<div class="lineup">
-      <div class="pkg"><b>AI Working Session</b>A half-day with your team that maps where AI helps today and agrees what to try first.<br><small>half day · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
+      <div class="pkg"><b>AI Working Session</b>After a free call. A half-day with your team that maps where AI helps today and agrees what to try first.<br><small>half day · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
       <div class="pkg"><b>Workflow Build</b>Two or three workflows rebuilt around AI, with shared assistants, templates, and a guide.<br><small>2–4 weeks · quoted after the session</small></div>
       <div class="pkg"><b>Ongoing AI Advisor</b>Monthly check-ins as the tools change.<br><small>monthly · quoted after the session</small></div></div>`,
       md: "AI Working Session (half day, founding rate $[X,XXX] for the first [N]) → Workflow Build (2–4 wks, quoted after) → Ongoing AI Advisor (monthly, quoted after)" },
     { id: "L3", label: "Plan → Rollout", html: `<div class="lineup">
-      <div class="pkg"><b>AI Plan &amp; Policy</b>A written AI plan and a usage policy your staff can follow.<br><small>1–2 weeks · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
+      <div class="pkg"><b>AI Plan &amp; Policy</b>After a free call. A written AI plan and a usage policy your staff can follow.<br><small>1–2 weeks · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
       <div class="pkg"><b>Rollout</b>Tools set up, staff trained, and the plan put into practice.<br><small>3–6 weeks · quoted after the plan</small></div></div>`,
       md: "AI Plan & Policy (1–2 wks, founding rate $[X,XXX] for the first [N]) → Rollout (3–6 wks, quoted after the plan)" },
   ]},
@@ -668,8 +704,9 @@ const GROUPS = [
     { id: "F2", label: "Already using", rec: true, html: `<p><b>We already use ChatGPT. Is this still useful?</b> Yes. Most teams do. The audit starts from what you already use.</p>`, md: "We already use ChatGPT, is this still useful?" },
     { id: "F3", label: "Tools", rec: true, html: `<p><b>Which AI tools do you work with?</b> The ones that fit your work and your budget. The audit compares the options before anything is bought. ${CF}</p>`, md: "Which AI tools do you work with? (confirm)" },
     { id: "F4", label: "Data", rec: true, html: `<p><b>What about confidential data?</b> The audit maps where your data goes today, and the policy sets what can go into which tool. ${CF}</p>`, md: "What about confidential data? (confirm)" },
-    { id: "F5", label: "Pricing", rec: true, html: `<p><b>How is pricing set?</b> Start with a free 30-minute call. The first [N] audits are at a founding-client rate of ${PH("$[X,XXX]")}. After that, audits are priced by team size. Setup and the advisor are quoted from what the audit finds, agreed before work starts.</p>`, md: "How is pricing set? (free call; founding audit rate; rest quoted after the audit)" },
+    { id: "F5", label: "Pricing", rec: true, html: `<p><b>How is pricing set?</b> Start with a free 30-minute call. The first [N] audits are at a founding-client rate of ${PH("$[X,XXX]")}. After that, audits are priced by team size. Implementation and the advisor are quoted from what the audit finds, agreed before work starts. The audit fee stands on its own and isn't credited toward implementation.</p>`, md: "How is pricing set? (free call; founding audit rate; rest quoted after the audit)" },
     { id: "F7", label: "Free call", rec: true, html: `<p><b>What happens on the free call?</b> We talk through how your team uses AI today and whether an audit makes sense. No pitch deck, and no obligation. ${CF}</p>`, md: "What happens on the free call? (confirm)" },
+    { id: "F8", label: "Implementation", rec: true, html: `<p><b>Do I have to do the implementation with you?</b> No. The report is yours to act on, with me or on your own. ${CF}</p>`, md: "Do I have to do the implementation with you? (confirm)" },
     { id: "F6", label: "Fit", html: `<p><b>What if AI isn't a good fit for us?</b> Then the audit says so. You've spent the audit price and nothing more.</p>`, md: "What if AI isn't a good fit?" },
   ]},
   { id: "slug", title: "URL slug", options: [
