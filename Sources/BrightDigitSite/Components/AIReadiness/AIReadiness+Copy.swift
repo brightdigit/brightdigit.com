@@ -55,7 +55,9 @@ extension AIReadiness {
     internal let path: String
   }
 
-  /// All page copy, in one place. Components only render it.
+  /// All page copy, in one place.
+  ///
+  /// Components only render it.
   internal enum Copy {
     internal static let heroTitle = "Get your team's AI use organized."
     internal static let heroParagraph =
@@ -122,11 +124,13 @@ extension AIReadiness {
     internal static let episodes: [Episode] = [
       .init(
         title: "Everyone Thinks They're Good at Prompting",
-        // swiftlint:disable:next line_length
-        summary: "Joe Fabisevich on avoiding work slop, and why prompting is a communication skill.",
+        summary:
+          // swiftlint:disable:next line_length
+          "Joe Fabisevich on avoiding work slop, and why prompting is a communication skill.",
         number: 208,
-        // swiftlint:disable:next line_length
-        path: "/episodes/208-everyone-thinks-they-re-good-at-prompting-with-joe-fabisevich/"
+        path:
+          // swiftlint:disable:next line_length
+          "/episodes/208-everyone-thinks-they-re-good-at-prompting-with-joe-fabisevich/"
       ),
       .init(
         title: "Practical Agents with Donny Wals",

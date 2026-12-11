@@ -45,7 +45,8 @@ extension AIReadiness {
           [
             "btn", isWide ? "wide" : nil, Strings.Plausible.bookCallEventClass,
             "plausible-event-position=\(position.rawValue)",
-          ].compactMap { $0 }.joined(separator: " "))
+          ].compactMap { $0 }.joined(separator: " ")
+        )
     }
   }
 }

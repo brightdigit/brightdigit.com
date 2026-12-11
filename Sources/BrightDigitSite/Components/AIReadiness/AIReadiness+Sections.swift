@@ -53,7 +53,8 @@ extension AIReadiness {
         Paragraph {
           Link(Copy.trackLabel, url: Strings.AIReadiness.bookingURL)
             .class(
-              "\(Strings.Plausible.bookCallEventClass) plausible-event-position=track")
+              "\(Strings.Plausible.bookCallEventClass) plausible-event-position=track"
+            )
         }.class("track")
       }
     }
