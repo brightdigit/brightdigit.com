@@ -129,7 +129,6 @@ extension AIReadiness {
           "Joe Fabisevich on avoiding work slop, and why prompting is a communication skill.",
         number: 208,
         path:
-          // swiftlint:disable:next line_length
           "/episodes/208-everyone-thinks-they-re-good-at-prompting-with-joe-fabisevich/"
       ),
       .init(
