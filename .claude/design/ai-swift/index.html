@@ -264,7 +264,7 @@ html { scroll-behavior: smooth; }
   <header class="board-head">
     <span class="eyebrow">brightdigit.com · issue #184 · design review</span>
     <h1>AI Consulting <span class="hl">landing page</span></h1>
-    <p>The offer helps any business get its AI use organized. Clients leave with a plan they can follow and with tools and workflows their team actually uses. Apple-platform app teams get their own optional track. This board shows three layouts for the current site, the recommended one re-skinned for the redesign, and copy options you can pick one at a time. Your picks build a Markdown summary at the bottom that you can paste into the issue.</p>
+    <p>The offer helps any business get its AI use organized. Clients leave with a plan they can follow and with tools and workflows their team actually uses. Development teams get their own optional track. This board shows three layouts for the current site, the recommended one re-skinned for the redesign, and copy options you can pick one at a time. Your picks build a Markdown summary at the bottom that you can paste into the issue.</p>
     <nav class="toc" aria-label="Sections">
       <a href="#direction-a">A · Services-native</a>
       <a href="#direction-b">B · Pricing table</a>
@@ -294,7 +294,7 @@ html { scroll-behavior: smooth; }
     <div class="part-head">
       <span class="eyebrow">Direction B <span class="tag">Recommended</span></span>
       <h2>Pricing table</h2>
-      <p>The hero comes first, then the three packages shown as phases in order (after the free call), and the app-teams track. After that come who it's for, proof, the FAQ, and the CTA again. The section order maps one-to-one onto Markdown front matter (a <code>packages:</code> list and a <code>faq:</code> list), so the redesign only has to re-skin it.</p>
+      <p>The hero comes first, then the three packages shown as phases in order (after the free call), and the development-teams track. After that come who it's for, proof, the FAQ, and the CTA again. The section order maps one-to-one onto Markdown front matter (a <code>packages:</code> list and a <code>faq:</code> list), so the redesign only has to re-skin it.</p>
     </div>
     <div class="pair">
       <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>brightdigit.com/ai-consulting · desktop</span></div><div class="screen" data-mock="b"></div></div>
@@ -380,7 +380,7 @@ html { scroll-behavior: smooth; }
       <p>Nothing here is built yet. Once a direction and the copy are picked, this is the smallest implementation.</p>
     </div>
     <div class="build">
-      <div class="note"><b>Content</b><p><code>Content/ai-consulting.md</code> holds the offer, packages, app-teams track, FAQ, and CTA as front matter plus a Markdown body. The redesign re-skins the page and leaves this content untouched.</p></div>
+      <div class="note"><b>Content</b><p><code>Content/ai-consulting.md</code> holds the offer, packages, development-teams track, FAQ, and CTA as front matter plus a Markdown body. The redesign re-skins the page and leaves this content untouched.</p></div>
       <div class="note"><b>Routing</b><p>Add <code>case "ai-consulting"</code> to <code>Pages.content(basedOnPage:)</code>. Unknown page paths throw <code>missingContentFor</code> today, so the Markdown file alone won't render.</p></div>
       <div class="note"><b>Components</b><p>Add a page builder and a package-card component for Direction B. Testimonials reuse the <code>Testimonial</code> data the home page already uses.</p></div>
       <div class="note"><b>Styling</b><p>Add one <code>body#ai-consulting</code> block to <code>styles.css</code>, built from the existing <code>.button</code>/<code>btn</code> and <code>bellow-*</code> tokens.</p></div>
@@ -398,11 +398,12 @@ html { scroll-behavior: smooth; }
         <li><b>Layout:</b> Direction B, the pricing table. Buyers see all three phases at once and where to start, and the sections map straight onto front matter.</li>
         <li><b>Offer:</b> O1, "scattered AI experiments into tools, workflows, and a plan."</li>
         <li><b>Journey:</b> Free call → Audit (a written report and a readout meeting) → Implementation (quoted from the audit) → Advisor (optional). The audit fee isn't credited toward implementation (J1).</li>
-        <li><b>Packages:</b> L1, which runs AI Readiness Audit → Implementation → Ongoing AI Advisor. Apple-platform app teams get a separate track.</li>
+        <li><b>Packages:</b> L1, which runs AI Readiness Audit → Implementation → Ongoing AI Advisor. Development teams get a separate, non-technical callout.</li>
         <li><b>Pricing:</b> Lead with a free 30-minute call, and show the audit only at a temporary founding-client rate for the first [N] audits (R1). Audit effort scales with team size and the market is new, so publish a regular price only after 2–3 audits are delivered. The later packages depend on what the audit finds, so they're quoted after it.</li>
         <li><b>CTA:</b> "Book a free 30-minute call" (C1), which goes to the existing contact form for now. Add a booking tool once calls start coming in.</li>
         <li><b>Slug and nav:</b> <code>/ai-consulting</code>, with "AI Consulting" in the nav.</li>
-        <li><b>Proof:</b> Three testimonials, labeled as general client work, because none of them is about AI. Episode 208 carries the general AI angle and episode 210 carries the app-team angle.</li>
+        <li><b>Testimonials:</b> Three real client quotes, labeled as general client work, because none of them is about AI.</li>
+        <li><b>From the podcast:</b> Episodes 208 and 210, shown separately and labeled as podcast episodes, never as testimonials.</li>
       </ul>
     </div>
   </section>
@@ -425,7 +426,7 @@ html { scroll-behavior: smooth; }
   </footer>
 </template>
 <template id="tpl-track">
-  <div class="track"><div><b>Have an iPhone, iPad, or Mac app?</b>The same audit, plus coding agents set up for your developers and an AI feature pilot, from a Swift developer.</div><a class="link">Apple app teams →</a></div>
+  <div class="track"><div><b>Need help integrating AI into your development practices?</b>The same process, focused on how your team builds software.</div><a class="link">Let's talk →</a></div>
 </template>
 
 <template id="tpl-a">
@@ -528,11 +529,11 @@ html { scroll-behavior: smooth; }
       <slot-track></slot-track>
       <h2 class="sec">Who it's for</h2>
       <div class="who">
-        <div>Small and mid-size businesses whose people already use ChatGPT on their own, each in their own way.</div>
+        <div>Small and mid-size businesses whose people already use tools like ChatGPT, Microsoft Copilot, Google Gemini, or Claude, each in their own way.</div>
         <div>Leaders who've been asked "what's our AI plan?" and want a real answer.</div>
-        <div>App teams who want AI in their product and their development workflow.</div>
+        <div>Development teams who need help integrating AI into their development practices.</div>
       </div>
-      <h2 class="sec">What clients say, and how I think about AI</h2>
+      <h2 class="sec">What clients say</h2>
       <div class="proof">
         <div style="display:grid;gap:18px">
           <figure>
@@ -545,14 +546,15 @@ html { scroll-behavior: smooth; }
           </figure>
         </div>
         <div class="eps">
+          <p class="meta" style="margin:0">From the podcast, not client testimonials</p>
           <div class="ep"><b>Everyone Thinks They're Good at Prompting</b>Joe Fabisevich on avoiding work slop, and why prompting is a communication skill. <span class="meta">EmpowerApps.Show · episode 208</span></div>
-          <div class="ep"><b>Practical Agents with Donny Wals</b>A year of working with AI agents, and where they still aren't trusted. <span class="meta">EmpowerApps.Show · episode 210 · for app teams</span></div>
+          <div class="ep"><b>Practical Agents with Donny Wals</b>A year of working with AI agents, and where they still aren't trusted. <span class="meta">EmpowerApps.Show · episode 210</span></div>
         </div>
       </div>
       <h2 class="sec">Questions</h2>
       <details open><summary>Do we need technical staff?</summary><p>No. The audit and setup are built for teams without developers.</p></details>
       <details><summary>Do I have to do the implementation with you?</summary><p>No. The report is yours to act on, with me or on your own.</p></details>
-      <details><summary>We already use ChatGPT. Is this still useful?</summary><p>Yes. Most teams do. The audit starts from what you already use.</p></details>
+      <details><summary>We already use ChatGPT or Copilot. Is this still useful?</summary><p>Yes. Most teams do. The audit starts from what you already use.</p></details>
       <details><summary>How is pricing set?</summary><p>Start with a free 30-minute call. The first [N] audits are at a founding-client rate. Implementation and the advisor are quoted from what the audit finds, agreed before work starts.</p></details>
       <div class="band"><h2>Tell me how your team uses AI today. I'll tell you where to start.</h2><a class="btn">Book a free 30-minute call</a></div>
     </main>
@@ -607,7 +609,7 @@ html { scroll-behavior: smooth; }
         <div class="card"><div class="mono">Phase 2 · Implementation</div><h3>Implementation</h3><p>What the report recommends, set up for your team.</p><div class="f"><span>3–4 wks</span><span>quoted from audit</span></div></div>
         <div class="card"><div class="mono">Phase 3 · Optional</div><h3>Ongoing AI Advisor</h3><p>A steady hand as the tools change.</p><div class="f"><span>monthly</span><span>quoted after audit</span></div></div>
       </div>
-      <div class="trk"><b>Have an iPhone, iPad, or Mac app?</b> The same audit, plus coding agents for your developers and an AI feature pilot, from a Swift developer.</div>
+      <div class="trk"><b>Need help integrating AI into your development practices?</b> The same process, focused on how your team builds software.</div>
       <figure>
         <blockquote><p>“I have particularly been impressed by Leo's communication — he keeps a regular flow of updates coming, and anytime I have had a deep, wandering technical question, Leo has provided a clear and direct answer.”</p></blockquote>
         <figcaption>Dave Mulder · Product Manager at Conferences i/o</figcaption>
@@ -642,14 +644,11 @@ const GROUPS = [
     { id: "J1", label: "Call → Audit → Implementation → Advisor", rec: true, text: "A free 30-minute call to check fit. Phase 1: a paid audit that delivers a written report and a readout meeting. Phase 2: implementation, the larger engagement, quoted from the audit. Phase 3: an optional monthly advisor. Each phase goes deeper, and clients go further only when it makes sense. The audit fee is not credited toward implementation." },
   ]},
   { id: "role", title: "Swift's role", decided: true, note: "Decided 2026-11-23: the offer is for any business, and Swift is one track.", options: [
-    { id: "T1", label: "One track of several", rec: true, text: "A general AI offer for any business, with an optional track for Apple-platform app teams. Leo's Swift work is still proof that he ships real software." },
+    { id: "T1", label: "One track of several", rec: true, text: "A general AI offer for any business, with an optional track for development teams that want help integrating AI into their development practices. Leo's Swift work is still proof that he ships real software." },
   ]},
-  { id: "offer", title: "One-sentence offer", note: "This is the hero line. Pick the voice first, and the rest of the page follows it.", options: [
+  { id: "offer", title: "One-sentence offer", note: "Narrowed to O1 or O2 (Leo, 2026-12-11). This is the hero line.", options: [
     { id: "O1", label: "Outcome-led", rec: true, text: "I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use." },
     { id: "O2", label: "Pain-led", text: "Your team is already using AI, each person in their own way. Let's make it one way that works." },
-    { id: "O3", label: "Plan-led", text: "A clear AI plan for your business, and the tools set up to follow it." },
-    { id: "O4", label: "Plain", text: "Practical AI consulting for small and mid-size businesses." },
-    { id: "O5", label: "Credibility-led", text: "AI consulting from a software developer who talks with the people building these tools on EmpowerApps.Show." },
   ]},
   { id: "pricing", title: "Pricing approach", decided: true, note: "Decided 2026-12-11 (replaces the 2026-11-23 audit-price-only decision).", options: [
     { id: "R1", label: "Free intro call + founding-client audit rate", rec: true, text: "Lead with a free 30-minute call. The audit shows a clearly temporary founding-client rate for the first [N] audits. No regular price is published until 2–3 audits are delivered, because audit effort scales with team size and this market is new to Leo. Everything after the audit is “quoted after the audit”." },
@@ -670,24 +669,26 @@ const GROUPS = [
       <div class="pkg"><b>Rollout</b>Tools set up, staff trained, and the plan put into practice.<br><small>3–6 weeks · quoted after the plan</small></div></div>`,
       md: "AI Plan & Policy (1–2 wks, founding rate $[X,XXX] for the first [N]) → Rollout (3–6 wks, quoted after the plan)" },
   ]},
-  { id: "track", title: "Apple app teams track", note: "A callout under the packages, not a fourth package.", options: [
-    { id: "K1", label: "Callout", rec: true, text: "Have an iPhone, iPad, or Mac app? You get the same audit, plus coding agents set up for your developers and an AI feature pilot, from a Swift developer." },
-    { id: "K2", label: "Link only", text: "Building an Apple app? See Swift development services →" },
+  { id: "track", title: "Development teams track", note: "A callout under the packages, not a fourth package. Kept non-technical on purpose.", options: [
+    { id: "K1", label: "Callout", rec: true, text: "Need help integrating AI into your development practices? The same process, focused on how your team builds software." },
+    { id: "K2", label: "Link only", text: "Need help integrating AI into your development practices? Let's talk →" },
   ]},
   { id: "who", title: "Who it's for", options: [
-    { id: "W1", label: "Three short audiences", rec: true, html: `<ul><li>Small and mid-size businesses whose people already use ChatGPT on their own, each in their own way.</li><li>Leaders who've been asked "what's our AI plan?" and want a real answer.</li><li>App teams who want AI in their product and their development workflow.</li></ul>`,
-      md: "SMBs with ad-hoc ChatGPT use / leaders asked for an AI plan / app teams (track)" },
+    { id: "W1", label: "Three short audiences", rec: true, html: `<ul><li>Small and mid-size businesses whose people already use tools like ChatGPT, Microsoft Copilot, Google Gemini, or Claude, each in their own way.</li><li>Leaders who've been asked "what's our AI plan?" and want a real answer.</li><li>Development teams who need help integrating AI into their development practices.</li></ul>`,
+      md: "SMBs already using ChatGPT, Copilot, Gemini, or Claude ad hoc / leaders asked for an AI plan / development teams (track)" },
     { id: "W2", label: "Single paragraph", text: "This is for businesses whose people are already using AI, without a shared plan, shared tools, or shared rules. No technical staff required." },
     { id: "W3", label: "Fit / not a fit", html: `<p><b>A fit:</b> a team of roughly 5 to 100 people ${CF} that already uses AI tools informally and wants a plan and a setup that sticks.</p><p><b>Not a fit:</b> you want a custom AI model trained, or a strategy deck with no follow-through.</p>`,
       md: "Fit: teams already using AI informally who want a plan + setup. Not a fit: custom model training, or a deck with no follow-through." },
   ]},
-  { id: "proof", title: "Proof", note: "Quotes are verbatim from the source files. None of the testimonials is about AI work, so label the block as general client work and let the episodes carry the AI angle.", multi: true, options: [
+  { id: "proof", title: "Testimonials", note: "Real client quotes, verbatim from the source files. None is about AI work, so label the block as general client work.", multi: true, options: [
     { id: "P1", label: "Testimonial · Dave Mulder", rec: true, html: `<p class="q">“I have particularly been impressed by Leo's communication — he keeps a regular flow of updates coming, and anytime I have had a deep, wandering technical question, Leo has provided a clear and direct answer.”</p><span class="src">One full sentence · Testimonial+ConferencesIODave.swift · the source title reads "Product ManagerProduct Manager", so display "Product Manager at Conferences i/o" and fix the source</span>`, md: "Dave Mulder quote (communication sentence, verbatim)" },
     { id: "P2", label: "Testimonial · Tom Grube", rec: true, html: `<p class="q">“The thing that impressed me the most about Leo was his flexibility and understanding of the complexities of a large project, especially when requirements are not always well defined or when changing requirements causes rework.”</p><span class="src">One full sentence · Testimonial+AssetHealthTG.swift · "requirements are not always well defined" fits AI work</span>`, md: "Tom Grube quote (flexibility sentence, verbatim)" },
     { id: "P3", label: "Testimonial · Jody Burgess", rec: true, html: `<p class="q">“Working with BrightDigit was a breeze. … If you are looking for a vendor with a nice blend of technical, social and project management skills, I highly recommend Leo at BrightDigit.”</p><span class="src">Shortened with an ellipsis · Testimonial+Jody.swift · a non-developer CEO voice</span>`, md: "Jody Burgess quote (shortened with ellipsis)" },
     { id: "P4", label: "Testimonial · Derek DeJonghe", html: `<p class="q">“Leo was an asset to our small team, he made a big impact, and was very professional. Our ask was for something outside the realm of typical Swift development - serverless functions with AWS Lambda. Leo was able to gain traction and deliver a vital part of our project.”</p><span class="src">Full quote · Testimonial+DerekDeJonghe.swift</span>`, md: "Derek DeJonghe quote (full, verbatim)" },
-    { id: "P5", label: "Episode 208", rec: true, html: `<p><b>Everyone Thinks They're Good at Prompting.</b> Joe Fabisevich on building with AI without falling into work slop, and why prompting is a communication skill.</p><span class="src">/episodes/208-everyone-thinks-they-re-good-at-prompting-with-joe-fabisevich/</span>`, md: "Episode 208 · Everyone Thinks They're Good at Prompting with Joe Fabisevich" },
-    { id: "P6", label: "Episode 210 · app teams", rec: true, html: `<p><b>Practical Agents with Donny Wals.</b> Donny Wals on a year of agentic coding: architecture decisions, reviewing PRs he didn't write, and why he still doesn't trust the agent with SwiftData migrations.</p><span class="src">/episodes/210-practical-agents-with-donny-wals/ · use with the app-teams track</span>`, md: "Episode 210 · Practical Agents with Donny Wals (app-teams track)" },
+  ]},
+  { id: "podcast", title: "From the podcast", note: "These are podcast episodes, not testimonials. They show how Leo thinks about AI, so label them “From the podcast” and keep them apart from client quotes.", multi: true, options: [
+    { id: "E1", label: "Episode 208", rec: true, html: `<p><b>Everyone Thinks They're Good at Prompting.</b> Joe Fabisevich on building with AI without falling into work slop, and why prompting is a communication skill.</p><span class="src">/episodes/208-everyone-thinks-they-re-good-at-prompting-with-joe-fabisevich/</span>`, md: "Episode 208 · Everyone Thinks They're Good at Prompting with Joe Fabisevich" },
+    { id: "E2", label: "Episode 210", rec: true, html: `<p><b>Practical Agents with Donny Wals.</b> Donny Wals on a year of working with AI agents, and where he still doesn't trust them.</p><span class="src">/episodes/210-practical-agents-with-donny-wals/ · fits the development-teams callout</span>`, md: "Episode 210 · Practical Agents with Donny Wals" },
   ]},
   { id: "cta", title: "CTA destination and label", note: "Today the site has only the contact form. A booking link needs a booking tool chosen first.", options: [
     { id: "C1", label: "Free call · /contact-us", rec: true, text: "“Book a free 30-minute call” links to the existing Netlify contact form for now. It works today, with nothing new to set up." },
@@ -697,7 +698,7 @@ const GROUPS = [
   ]},
   { id: "faq", title: "FAQ starters", note: "Pick the ones to keep.", multi: true, options: [
     { id: "F1", label: "Staff", rec: true, html: `<p><b>Do we need technical staff?</b> No. The audit and setup are built for teams without developers.</p>`, md: "Do we need technical staff?" },
-    { id: "F2", label: "Already using", rec: true, html: `<p><b>We already use ChatGPT. Is this still useful?</b> Yes. Most teams do. The audit starts from what you already use.</p>`, md: "We already use ChatGPT, is this still useful?" },
+    { id: "F2", label: "Already using", rec: true, html: `<p><b>We already use ChatGPT, Copilot, or Gemini. Is this still useful?</b> Yes. Most teams do. The audit starts from what you already use.</p>`, md: "We already use ChatGPT, Copilot, or Gemini. Is this still useful?" },
     { id: "F3", label: "Tools", rec: true, html: `<p><b>Which AI tools do you work with?</b> The ones that fit your work and your budget. The audit compares the options before anything is bought. ${CF}</p>`, md: "Which AI tools do you work with? (confirm)" },
     { id: "F4", label: "Data", rec: true, html: `<p><b>What about confidential data?</b> The audit maps where your data goes today, and the policy sets what can go into which tool. ${CF}</p>`, md: "What about confidential data? (confirm)" },
     { id: "F5", label: "Pricing", rec: true, html: `<p><b>How is pricing set?</b> Start with a free 30-minute call. The first [N] audits are at a founding-client rate of ${PH("$[X,XXX]")}. After that, audits are priced by team size. Implementation and the advisor are quoted from what the audit finds, agreed before work starts. The audit fee stands on its own and isn't credited toward implementation.</p>`, md: "How is pricing set? (free call; founding audit rate; rest quoted after the audit)" },
@@ -717,7 +718,7 @@ const GROUPS = [
     { id: "N3", label: "AI Readiness", text: "Pairs with the /ai-readiness slug." },
   ]},
   { id: "news", title: "Newsletter blurb", options: [
-    { id: "B1", label: "Direct", rec: true, text: "New this month: AI consulting for your whole team. If your people are using ChatGPT and friends each in their own way, there's now an audit that turns that into one plan, with setup and training after it. It starts with a free 30-minute call, and the first [N] audits are at a founding-client rate. Details at brightdigit.com/ai-consulting." },
+    { id: "B1", label: "Direct", rec: true, text: "New this month: AI consulting for your whole team. If your people are using ChatGPT, Copilot, Gemini, or Claude each in their own way, there's now an audit that turns that into one plan, with setup and training after it. It starts with a free 30-minute call, and the first [N] audits are at a founding-client rate. Details at brightdigit.com/ai-consulting." },
     { id: "B2", label: "Story-led", text: "On the podcast, Joe Fabisevich called prompting a communication skill, and I keep seeing that play out. Teams don't need more AI tools. They need a shared way of using them. That's what my new AI consulting packages do. Start with a free 30-minute call, and the first [N] audits get a founding-client rate: brightdigit.com/ai-consulting." },
   ]},
 ];
@@ -765,7 +766,7 @@ function render() {
   const lines = ["**#184 copy picks** (from the AI Consulting mockup board)", ""];
   GROUPS.forEach(g => {
     const v = picks[g.id];
-    const ids = Array.isArray(v) ? v : (v ? [v] : []);
+    const ids = (Array.isArray(v) ? v : (v ? [v] : [])).filter(id => g.options.some(o => o.id === id));
     if (!ids.length) { lines.push(`- **${g.title}:** _not picked_`); return; }
     if (g.multi) {
       lines.push(`- **${g.title}:**`);
@@ -800,5 +801,6 @@ document.getElementById("copy-picks").addEventListener("click", () => {
   catch (e) { fallback(); }
 });
 if (!Object.keys(picks).length) recs();
+GROUPS.forEach(g => { if (!(g.id in picks)) { const r = g.options.filter(o => o.rec).map(o => o.id); picks[g.id] = g.multi ? r : (r[0] || null); } });
 applyPicks();
 </script>
