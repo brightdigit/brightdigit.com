@@ -126,11 +126,22 @@ internal enum Strings {
     internal static let archiveURL = "https://buttondown.com/\(username)/archive"
   }
 
+  // MARK: - AI Readiness
+
+  internal enum AIReadiness {
+    // TODO(#184): booking URL
+    internal static let bookingURL = "/contact-us"
+  }
+
   // MARK: - Analytics
 
   internal enum Plausible {
     /// Plausible tagged-events class marking newsletter signup submit buttons.
     internal static let newsletterSignupEventClass =
       "plausible-event-name=Newsletter+Signup"
+    /// Plausible tagged-events class marking booking CTAs.
+    internal static let bookCallEventClass = "plausible-event-name=Book+Call"
+    /// Plausible tagged-events class marking the contact form Send button.
+    internal static let contactSubmitEventClass = "plausible-event-name=Contact+Submit"
   }
 }

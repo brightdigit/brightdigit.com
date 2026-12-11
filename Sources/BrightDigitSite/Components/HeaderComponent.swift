@@ -46,6 +46,9 @@ internal struct HeaderComponent: Component {
         }.class("logo")
         Element(name: "ol") {
           NavMenuLink("Services")
+          ListItem {
+            Link("AI Readiness", url: "/ai-readiness")
+          }
           NavMenuLink("Products")
           NavMenuLink("Articles")
           NavMenuLink("Tutorials")
