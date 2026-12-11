@@ -129,8 +129,7 @@ internal enum Strings {
   // MARK: - AI Readiness
 
   internal enum AIReadiness {
-    // TODO(#184): booking URL
-    internal static let bookingURL = "/contact-us"
+    internal static let bookingURL = "https://zcal.co/leogdion/consultation"
   }
 
   // MARK: - Analytics
