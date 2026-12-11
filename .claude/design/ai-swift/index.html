@@ -126,6 +126,8 @@ section.part { margin-top: 72px; display: grid; gap: 20px; scroll-margin-top: 16
 @container site (min-width: 760px) { .cs.b .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cs.b .tier { border: 2px solid #f3f4f6; border-radius: 8px; padding: 18px; display: grid; gap: 10px; align-content: start; }
 .cs.b .tier.lead { border-color: #f9ed32; background: #fdfbd6; }
+.cs .lim { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: #000; color: #fff; padding: 1px 6px; border-radius: 3px; margin-left: 6px; vertical-align: middle; }
+.hx .lim { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; background: var(--y); color: #1A1A16; padding: 1px 6px; border-radius: 3px; margin-left: 6px; }
 .cs.b .tier .k { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #958e1e; }
 .cs.b .tier h3 { font-size: 20px; }
 .cs.b .tier p { margin: 0; font-size: 14px; }
@@ -258,7 +260,7 @@ html { scroll-behavior: smooth; }
       <a href="#build">Build note</a>
       <a href="#recommendation">Recommendation</a>
     </nav>
-    <p class="rules"><strong>Ground rules applied:</strong> Existing fonts only (Oxygen, Cardo, Oxygen Mono). No hero video. Episode players are labeled slots and are never drawn. Testimonials are verbatim from <code>Testimonial+*.swift</code>, with cuts marked by an ellipsis. No numbers are invented. Only the audit shows a price, and it's a <span class="ph">$[placeholder]</span>. Other packages are quoted after the audit.</p>
+    <p class="rules"><strong>Ground rules applied:</strong> Existing fonts only (Oxygen, Cardo, Oxygen Mono). No hero video. Episode players are labeled slots and are never drawn. Testimonials are verbatim from <code>Testimonial+*.swift</code>, with cuts marked by an ellipsis. No numbers are invented. Only the audit shows a price: a temporary founding-client rate, as a <span class="ph">$[placeholder]</span>. The main CTA is a free 30-minute call. Other packages are quoted after the audit.</p>
   </header>
 
   <section class="part" id="direction-a">
@@ -381,8 +383,8 @@ html { scroll-behavior: smooth; }
         <li><b>Layout:</b> Direction B, the pricing table. Buyers can compare the packages side by side, and the sections map straight onto front matter.</li>
         <li><b>Offer:</b> O1, "scattered AI experiments into tools, workflows, and a plan."</li>
         <li><b>Packages:</b> L1, which runs AI Readiness Audit → Team AI Setup → Ongoing AI Advisor. Apple-platform app teams get a separate track.</li>
-        <li><b>Pricing:</b> Publish a price for the audit only (R1). The audit is bounded by Leo's time, so it can be priced confidently, and it turns interest into a real purchase. The later packages depend on what the audit finds, so they're quoted after it.</li>
-        <li><b>CTA:</b> "Tell me about your team" (C1), which goes to the existing contact form. Add a booking link only after the page shows demand.</li>
+        <li><b>Pricing:</b> Lead with a free 30-minute call, and show the audit only at a temporary founding-client rate for the first [N] audits (R1). Audit effort scales with team size and the market is new, so publish a regular price only after 2–3 audits are delivered. The later packages depend on what the audit finds, so they're quoted after it.</li>
+        <li><b>CTA:</b> "Book a free 30-minute call" (C1), which goes to the existing contact form for now. Add a booking tool once calls start coming in.</li>
         <li><b>Slug and nav:</b> <code>/ai-consulting</code>, with "AI Consulting" in the nav.</li>
         <li><b>Proof:</b> Three testimonials, labeled as general client work, because none of them is about AI. Episode 208 carries the general AI angle and episode 210 carries the app-team angle.</li>
       </ul>
@@ -422,10 +424,10 @@ html { scroll-behavior: smooth; }
       <section class="service">
         <div class="slot">image slot</div>
         <div>
-          <h2><i></i>AI Readiness Audit</h2>
+          <h2><i></i>AI Readiness Audit <span class="lim">Limited</span></h2>
           <p>A written plan for how your business should use AI. It covers what your team already uses, where your data lives, the risks, and the first moves, ranked.</p>
-          <p class="meta">1–2 weeks · <span class="price">$[X,XXX]</span> fixed</p>
-          <footer><span></span><a class="btn">Tell me about your team</a></footer>
+          <p class="meta">1–2 weeks · Founding-client rate: <span class="price">$[X,XXX]</span> for the first [N] audits</p>
+          <footer><span></span><a class="btn">Book a free 30-minute call</a></footer>
         </div>
       </section>
       <section class="service">
@@ -434,7 +436,7 @@ html { scroll-behavior: smooth; }
           <h2><i></i>Team AI Setup</h2>
           <p>The right tools configured, shared assistants for two or three real workflows, a usage guide, and hands-on training for your team.</p>
           <p class="meta">3–4 weeks · Quoted after the audit</p>
-          <footer><span></span><a class="btn">Tell me about your team</a></footer>
+          <footer><span></span><a class="btn">Book a free 30-minute call</a></footer>
         </div>
       </section>
       <section class="service">
@@ -443,7 +445,7 @@ html { scroll-behavior: smooth; }
           <h2><i></i>Ongoing AI Advisor</h2>
           <p>Monthly check-ins, reviews of new tools before you buy them, and guides kept current as the tools change.</p>
           <p class="meta">Monthly · Quoted after the audit</p>
-          <footer><span></span><a class="btn">Tell me about your team</a></footer>
+          <footer><span></span><a class="btn">Book a free 30-minute call</a></footer>
         </div>
       </section>
       <slot-track></slot-track>
@@ -451,7 +453,7 @@ html { scroll-behavior: smooth; }
         <blockquote><p>“Working with BrightDigit was a breeze. … If you are looking for a vendor with a nice blend of technical, social and project management skills, I highly recommend Leo at BrightDigit.”</p></blockquote>
         <figcaption>-Jody Burgess, <cite>President and CEO of Phenometrics Inc.</cite></figcaption>
       </figure>
-      <div class="band"><h2>Not sure where to start? Start with a conversation.</h2><a class="btn">Tell me about your team</a></div>
+      <div class="band"><h2>Not sure where to start? Start with a free call.</h2><a class="btn">Book a free 30-minute call</a></div>
     </main>
     <slot-footer></slot-footer>
   </div>
@@ -464,18 +466,19 @@ html { scroll-behavior: smooth; }
       <section class="hero">
         <h1>Get your team's AI use organized.</h1>
         <div style="display:grid;gap:12px">
-          <p>I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use. Fixed scope and price, agreed before work starts.</p>
-          <div><a class="btn">Tell me about your team</a></div>
+          <p>I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use. Start with a free 30-minute call. Fixed scope and price, agreed before work starts.</p>
+          <div><a class="btn">Book a free 30-minute call</a></div>
         </div>
       </section>
       <h2 class="sec">Packages</h2>
       <div class="tiers">
         <div class="tier lead">
-          <span class="k">Start here</span>
+          <span class="k">Start here <span class="lim">Limited</span></span>
           <h3>AI Readiness Audit</h3>
           <p>A written plan for how your business should use AI.</p>
           <ul><li>Team interviews and an inventory of the AI you already use</li><li>Where your data lives, and the risks</li><li>A draft usage policy and ranked first moves</li></ul>
-          <div class="facts"><span>1–2 weeks</span><span><span class="price">$[X,XXX]</span> fixed</span></div>
+          <div class="facts"><span>1–2 weeks</span><span><span class="price">$[X,XXX]</span> founding rate</span></div>
+          <p class="meta">Founding-client rate for the first [N] audits.</p>
           <a class="btn wide">Start with an audit</a>
         </div>
         <div class="tier">
@@ -484,7 +487,7 @@ html { scroll-behavior: smooth; }
           <p>AI your team actually uses every day.</p>
           <ul><li>Tools chosen and configured</li><li>Shared assistants for 2–3 real workflows</li><li>Usage guide and hands-on training</li></ul>
           <div class="facts"><span>3–4 weeks</span><span>Quoted after the audit</span></div>
-          <a class="btn wide">Tell me about your team</a>
+          <a class="btn wide">Book a free call</a>
         </div>
         <div class="tier">
           <span class="k">Keep current</span>
@@ -492,7 +495,7 @@ html { scroll-behavior: smooth; }
           <p>A steady hand as the tools change.</p>
           <ul><li>Monthly check-ins</li><li>New tools reviewed before you buy</li><li>Guides and policy kept current</li></ul>
           <div class="facts"><span>Monthly</span><span>Quoted after the audit</span></div>
-          <a class="btn wide">Tell me about your team</a>
+          <a class="btn wide">Book a free call</a>
         </div>
       </div>
       <slot-track></slot-track>
@@ -522,8 +525,8 @@ html { scroll-behavior: smooth; }
       <h2 class="sec">Questions</h2>
       <details open><summary>Do we need technical staff?</summary><p>No. The audit and setup are built for teams without developers.</p></details>
       <details><summary>We already use ChatGPT. Is this still useful?</summary><p>Yes. Most teams do. The audit starts from what you already use.</p></details>
-      <details><summary>How is pricing set?</summary><p>The audit has a fixed, published price. Setup and the advisor are quoted from what the audit finds, and agreed before work starts.</p></details>
-      <div class="band"><h2>Tell me how your team uses AI today. I'll tell you where to start.</h2><a class="btn">Tell me about your team</a></div>
+      <details><summary>How is pricing set?</summary><p>Start with a free 30-minute call. The first [N] audits are at a founding-client rate. Setup and the advisor are quoted from what the audit finds, agreed before work starts.</p></details>
+      <div class="band"><h2>Tell me how your team uses AI today. I'll tell you where to start.</h2><a class="btn">Book a free 30-minute call</a></div>
     </main>
     <slot-footer></slot-footer>
   </div>
@@ -541,7 +544,7 @@ html { scroll-behavior: smooth; }
         <p>Someone pastes customer details into a chatbot. Someone else pays for a second AI subscription. A third person writes a great prompt that nobody else ever sees. None of it is written down, and the business can't tell what's working or what's risky.</p>
         <h2>How the work runs</h2>
         <ol class="steps">
-          <li><div><b>Audit, 1–2 weeks</b>A written plan: what you use, where your data lives, the risks, and the first moves. <span class="price">$[X,XXX]</span>, fixed.</div></li>
+          <li><div><b>Audit, 1–2 weeks</b>A written plan: what you use, where your data lives, the risks, and the first moves. Founding-client rate: <span class="price">$[X,XXX]</span> for the first [N] audits.</div></li>
           <li><div><b>Setup, 3–4 weeks</b>Tools configured, shared assistants for real workflows, a usage guide, and training. Quoted after the audit.</div></li>
           <li><div><b>Advisor, monthly</b>Check-ins and updates as the tools change. Quoted after the audit.</div></li>
         </ol>
@@ -553,7 +556,7 @@ html { scroll-behavior: smooth; }
           <blockquote><p>“Working with BrightDigit was a breeze. … If you are looking for a vendor with a nice blend of technical, social and project management skills, I highly recommend Leo at BrightDigit.”</p></blockquote>
           <figcaption>-Jody Burgess, <cite>President and CEO of Phenometrics Inc.</cite></figcaption>
         </figure>
-        <div class="ask"><b>Tell me about your team.</b><span>Fill out one short form. I'll reply with where I'd start, or tell you if AI isn't the answer yet.</span><a class="btn wide">Tell me about your team</a></div>
+        <div class="ask"><b>Start with a free 30-minute call.</b><span>We talk through how your team uses AI today. I'll tell you where I'd start, or if AI isn't the answer yet.</span><a class="btn wide">Book a free 30-minute call</a></div>
       </article>
     </main>
     <slot-footer></slot-footer>
@@ -567,11 +570,11 @@ html { scroll-behavior: smooth; }
       <div>
         <div class="mono">AI consulting</div>
         <h1>Get your team's <span class="hl">AI use</span> <span class="hl">organized</span>.</h1>
-        <p class="lede">I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use. Fixed scope and price, agreed before work starts.</p>
-        <a class="ybtn">Tell me about your team</a>
+        <p class="lede">I help businesses turn scattered AI experiments into tools, workflows, and a plan the whole team can use. Start with a free 30-minute call. Fixed scope and price, agreed before work starts.</p>
+        <a class="ybtn">Book a free 30-minute call</a>
       </div>
       <div class="cards">
-        <div class="card"><div class="mono">Start here</div><h3>AI Readiness Audit</h3><p>A written plan for how your business should use AI.</p><div class="f"><span>1–2 wks</span><span>$[X,XXX] fixed</span></div></div>
+        <div class="card"><div class="mono">Start here <span class="lim">Limited</span></div><h3>AI Readiness Audit</h3><p>A written plan for how your business should use AI.</p><div class="f"><span>1–2 wks</span><span>$[X,XXX] founding rate</span></div></div>
         <div class="card"><div class="mono">Set up</div><h3>Team AI Setup</h3><p>AI your team actually uses every day.</p><div class="f"><span>3–4 wks</span><span>quoted after audit</span></div></div>
         <div class="card"><div class="mono">Keep current</div><h3>Ongoing AI Advisor</h3><p>A steady hand as the tools change.</p><div class="f"><span>monthly</span><span>quoted after audit</span></div></div>
       </div>
@@ -616,24 +619,24 @@ const GROUPS = [
     { id: "O4", label: "Plain", text: "Practical AI consulting for small and mid-size businesses." },
     { id: "O5", label: "Credibility-led", text: "AI consulting from a software developer who talks with the people building these tools on EmpowerApps.Show." },
   ]},
-  { id: "pricing", title: "Pricing approach", decided: true, note: "Decided 2026-11-23: publish the audit price only.", options: [
-    { id: "R1", label: "Audit price only", rec: true, text: "The audit shows one published price. Everything after it says “quoted after the audit”. The audit is bounded by Leo's time, so it can be priced confidently. It also turns interest into a real purchase, and the later scope depends on what the audit finds." },
+  { id: "pricing", title: "Pricing approach", decided: true, note: "Decided 2026-12-11 (replaces the 2026-11-23 audit-price-only decision).", options: [
+    { id: "R1", label: "Free intro call + founding-client audit rate", rec: true, text: "Lead with a free 30-minute call. The audit shows a clearly temporary founding-client rate for the first [N] audits. No regular price is published until 2–3 audits are delivered, because audit effort scales with team size and this market is new to Leo. Everything after the audit is “quoted after the audit”." },
   ]},
   { id: "lineup", title: "Package lineup", note: "Only the entry package is priced. Timelines are suggestions.", options: [
     { id: "L1", label: "Audit → Setup → Advisor", rec: true, html: `<div class="lineup">
-      <div class="pkg"><b>AI Readiness Audit</b>Team interviews, an inventory of the AI already in use (including unofficial use), where the data lives, the risks, a draft usage policy, and a written plan with the first moves ranked.<br><small>1–2 weeks · ${PH("$[X,XXX]")} fixed</small></div>
+      <div class="pkg"><b>AI Readiness Audit</b>Team interviews, an inventory of the AI already in use (including unofficial use), where the data lives, the risks, a draft usage policy, and a written plan with the first moves ranked.<br><small>1–2 weeks · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
       <div class="pkg"><b>Team AI Setup</b>Tools chosen and configured, shared assistants and prompts for 2–3 real workflows, guardrails and a usage guide, and hands-on training.<br><small>3–4 weeks · quoted after the audit</small></div>
       <div class="pkg"><b>Ongoing AI Advisor</b>Monthly check-ins, new tools reviewed before you buy them, and guides kept current.<br><small>monthly · quoted after the audit</small></div></div>`,
-      md: "AI Readiness Audit (1–2 wks, $[X,XXX] fixed) → Team AI Setup (3–4 wks, quoted after the audit) → Ongoing AI Advisor (monthly, quoted after the audit)" },
+      md: "AI Readiness Audit (1–2 wks, founding rate $[X,XXX] for the first [N]) → Team AI Setup (3–4 wks, quoted after the audit) → Ongoing AI Advisor (monthly, quoted after the audit)" },
     { id: "L2", label: "Workshop → Build → Advisor", html: `<div class="lineup">
-      <div class="pkg"><b>AI Working Session</b>A half-day with your team that maps where AI helps today and agrees what to try first.<br><small>half day · ${PH("$[X,XXX]")} fixed</small></div>
+      <div class="pkg"><b>AI Working Session</b>A half-day with your team that maps where AI helps today and agrees what to try first.<br><small>half day · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
       <div class="pkg"><b>Workflow Build</b>Two or three workflows rebuilt around AI, with shared assistants, templates, and a guide.<br><small>2–4 weeks · quoted after the session</small></div>
       <div class="pkg"><b>Ongoing AI Advisor</b>Monthly check-ins as the tools change.<br><small>monthly · quoted after the session</small></div></div>`,
-      md: "AI Working Session (half day, $[X,XXX] fixed) → Workflow Build (2–4 wks, quoted after) → Ongoing AI Advisor (monthly, quoted after)" },
+      md: "AI Working Session (half day, founding rate $[X,XXX] for the first [N]) → Workflow Build (2–4 wks, quoted after) → Ongoing AI Advisor (monthly, quoted after)" },
     { id: "L3", label: "Plan → Rollout", html: `<div class="lineup">
-      <div class="pkg"><b>AI Plan &amp; Policy</b>A written AI plan and a usage policy your staff can follow.<br><small>1–2 weeks · ${PH("$[X,XXX]")} fixed</small></div>
+      <div class="pkg"><b>AI Plan &amp; Policy</b>A written AI plan and a usage policy your staff can follow.<br><small>1–2 weeks · founding rate ${PH("$[X,XXX]")} for the first [N]</small></div>
       <div class="pkg"><b>Rollout</b>Tools set up, staff trained, and the plan put into practice.<br><small>3–6 weeks · quoted after the plan</small></div></div>`,
-      md: "AI Plan & Policy (1–2 wks, $[X,XXX] fixed) → Rollout (3–6 wks, quoted after the plan)" },
+      md: "AI Plan & Policy (1–2 wks, founding rate $[X,XXX] for the first [N]) → Rollout (3–6 wks, quoted after the plan)" },
   ]},
   { id: "track", title: "Apple app teams track", note: "A callout under the packages, not a fourth package.", options: [
     { id: "K1", label: "Callout", rec: true, text: "Have an iPhone, iPad, or Mac app? You get the same audit, plus coding agents set up for your developers and an AI feature pilot, from a Swift developer." },
@@ -655,9 +658,9 @@ const GROUPS = [
     { id: "P6", label: "Episode 210 · app teams", rec: true, html: `<p><b>Practical Agents with Donny Wals.</b> Donny Wals on a year of agentic coding: architecture decisions, reviewing PRs he didn't write, and why he still doesn't trust the agent with SwiftData migrations.</p><span class="src">/episodes/210-practical-agents-with-donny-wals/ · use with the app-teams track</span>`, md: "Episode 210 · Practical Agents with Donny Wals (app-teams track)" },
   ]},
   { id: "cta", title: "CTA destination and label", note: "Today the site has only the contact form. A booking link needs a booking tool chosen first.", options: [
-    { id: "C1", label: "Contact form · /contact-us", rec: true, text: "“Tell me about your team” links to the existing Netlify contact form. It works today, with nothing new to set up." },
-    { id: "C2", label: "Contact form · /contact-us", text: "“Start with an audit” leads with the one priced package." },
-    { id: "C3", label: "Booking link", html: `<p>“Book a 30-minute call” links to ${PH("[booking tool URL]")}. This needs a booking tool chosen and set up first.</p>`, md: "Book a 30-minute call → [booking tool URL]" },
+    { id: "C1", label: "Free call · /contact-us", rec: true, text: "“Book a free 30-minute call” links to the existing Netlify contact form for now. It works today, with nothing new to set up." },
+    { id: "C2", label: "Contact form · /contact-us", text: "“Tell me about your team”: softer, with no mention of the free call." },
+    { id: "C3", label: "Booking link", html: `<p>“Book a free 30-minute call” links straight to ${PH("[booking tool URL]")}. This needs a booking tool chosen and set up first.</p>`, md: "Book a 30-minute call → [booking tool URL]" },
     { id: "C4", label: "Question-led", text: "“What's your AI plan?” is a provocation, best used only in the final band." },
   ]},
   { id: "faq", title: "FAQ starters", note: "Pick the ones to keep.", multi: true, options: [
@@ -665,7 +668,8 @@ const GROUPS = [
     { id: "F2", label: "Already using", rec: true, html: `<p><b>We already use ChatGPT. Is this still useful?</b> Yes. Most teams do. The audit starts from what you already use.</p>`, md: "We already use ChatGPT, is this still useful?" },
     { id: "F3", label: "Tools", rec: true, html: `<p><b>Which AI tools do you work with?</b> The ones that fit your work and your budget. The audit compares the options before anything is bought. ${CF}</p>`, md: "Which AI tools do you work with? (confirm)" },
     { id: "F4", label: "Data", rec: true, html: `<p><b>What about confidential data?</b> The audit maps where your data goes today, and the policy sets what can go into which tool. ${CF}</p>`, md: "What about confidential data? (confirm)" },
-    { id: "F5", label: "Pricing", rec: true, html: `<p><b>How is pricing set?</b> The audit has a fixed, published price. Setup and the advisor are quoted from what the audit finds, and agreed before work starts.</p>`, md: "How is pricing set?" },
+    { id: "F5", label: "Pricing", rec: true, html: `<p><b>How is pricing set?</b> Start with a free 30-minute call. The first [N] audits are at a founding-client rate of ${PH("$[X,XXX]")}. After that, audits are priced by team size. Setup and the advisor are quoted from what the audit finds, agreed before work starts.</p>`, md: "How is pricing set? (free call; founding audit rate; rest quoted after the audit)" },
+    { id: "F7", label: "Free call", rec: true, html: `<p><b>What happens on the free call?</b> We talk through how your team uses AI today and whether an audit makes sense. No pitch deck, and no obligation. ${CF}</p>`, md: "What happens on the free call? (confirm)" },
     { id: "F6", label: "Fit", html: `<p><b>What if AI isn't a good fit for us?</b> Then the audit says so. You've spent the audit price and nothing more.</p>`, md: "What if AI isn't a good fit?" },
   ]},
   { id: "slug", title: "URL slug", options: [
@@ -680,8 +684,8 @@ const GROUPS = [
     { id: "N3", label: "AI Readiness", text: "Pairs with the /ai-readiness slug." },
   ]},
   { id: "news", title: "Newsletter blurb", options: [
-    { id: "B1", label: "Direct", rec: true, text: "New this month: AI consulting for your whole team. If your people are using ChatGPT and friends each in their own way, there's now a fixed-price audit that turns that into one plan, with setup and training after it. Details at brightdigit.com/ai-consulting." },
-    { id: "B2", label: "Story-led", text: "On the podcast, Joe Fabisevich called prompting a communication skill, and I keep seeing that play out. Teams don't need more AI tools. They need a shared way of using them. That's what my new AI consulting packages do: brightdigit.com/ai-consulting." },
+    { id: "B1", label: "Direct", rec: true, text: "New this month: AI consulting for your whole team. If your people are using ChatGPT and friends each in their own way, there's now an audit that turns that into one plan, with setup and training after it. It starts with a free 30-minute call, and the first [N] audits are at a founding-client rate. Details at brightdigit.com/ai-consulting." },
+    { id: "B2", label: "Story-led", text: "On the podcast, Joe Fabisevich called prompting a communication skill, and I keep seeing that play out. Teams don't need more AI tools. They need a shared way of using them. That's what my new AI consulting packages do. Start with a free 30-minute call, and the first [N] audits get a founding-client rate: brightdigit.com/ai-consulting." },
   ]},
 ];
 
@@ -738,7 +742,7 @@ function render() {
       lines.push(`- **${g.title}:** ${o.id} (${o.label}): ${plain(o)}`);
     }
   });
-  lines.push("", "Only the audit shows a price, and it is a placeholder. Testimonials are quoted verbatim from Testimonial+*.swift.");
+  lines.push("", "Only the audit shows a price: a temporary founding-client rate (placeholder). Testimonials are quoted verbatim from Testimonial+*.swift.");
   document.getElementById("picks-out").value = lines.join("\n");
 }
 function recs() {
