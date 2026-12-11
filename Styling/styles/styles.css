@@ -429,7 +429,39 @@ body#contact-us {
   }
 }
 
+body#ai-readiness {
+  & > main {
+    @apply xl:container xl:mx-auto m-0 p-6;
+    h2 { @apply text-2xl font-bold mt-10 mb-3; }
+    .meta { @apply text-sm font-light text-gray-600; }
+    section.hero {
+      @apply bg-gray-100 rounded-lg p-6 grid gap-4 md:grid-cols-2 items-center;
+      h1 { @apply text-4xl md:text-6xl font-bold leading-tight tracking-tighter; }
+      p { @apply text-base mb-4; }
+    }
+    a.btn { @apply btn inline-block px-6 no-underline; &.wide { @apply block text-center; } }
+    .tiers { @apply grid gap-4 md:grid-cols-3; }
+    .tier {
+      @apply border-2 border-gray-100 rounded-lg p-6 flex flex-col gap-3;
+      &.lead { @apply border-bellow-500 bg-bellow-200; }
+      .k { @apply text-sm uppercase tracking-wide; }
+      .lim { @apply ml-2 bg-bellow-500 text-gray-800 rounded px-2 text-xs; }
+      h3 { @apply text-2xl font-bold; }
+      ul { @apply list-disc pl-5; }
+      .facts { @apply flex flex-col font-bold; }
+    }
+    p.track { @apply mt-4 text-lg; a { @apply underline; } }
+    .who { @apply grid gap-4 md:grid-cols-3; div { @apply bg-gray-100 rounded-lg p-4; } }
+    .proof { @apply grid gap-6 lg:grid-cols-3; blockquote { @apply mb-2; } }
+    .podcast { @apply mt-10 border-t-2 border-gray-100 pt-4; .eps { @apply grid gap-4 md:grid-cols-2; } .ep { @apply border-2 border-gray-100 rounded-lg p-4; a { @apply font-bold underline; } } }
+    details { @apply border-b-2 border-gray-100 py-3; summary { @apply font-bold cursor-pointer; } p { @apply mt-2; } }
+    section.band { @apply bg-black text-white rounded-lg p-6 mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between; h2 { @apply m-0 text-2xl font-light; } }
+  }
+}
+
 body#services {
+  section.ai-banner { @apply m-6 p-4 rounded-lg bg-bellow-200 text-base; a { @apply no-underline; } }
+
 
   h2{
     @apply text-lg font-normal mb-4;
