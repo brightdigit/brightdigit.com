@@ -65,11 +65,13 @@ extension AIReadiness {
 
     internal static let phasesTitle = "Three phases, each going deeper"
     internal static let phasesLead =
+      // swiftlint:disable:next line_length
       "Every engagement starts with a free 30-minute call, then the audit. Go further only when it makes sense."
     internal static let phases: [Phase] = [
       .init(
         eyebrow: "Phase 1 · Audit", tag: "Limited", title: "AI Readiness Audit",
         summary:
+          // swiftlint:disable:next line_length
           "A written report on how your business should use AI, walked through in a readout meeting.",
         bullets: [
           "Team interviews and an inventory of the AI you already use",
@@ -120,8 +122,10 @@ extension AIReadiness {
     internal static let episodes: [Episode] = [
       .init(
         title: "Everyone Thinks They're Good at Prompting",
+        // swiftlint:disable:next line_length
         summary: "Joe Fabisevich on avoiding work slop, and why prompting is a communication skill.",
         number: 208,
+        // swiftlint:disable:next line_length
         path: "/episodes/208-everyone-thinks-they-re-good-at-prompting-with-joe-fabisevich/"
       ),
       .init(
@@ -145,11 +149,13 @@ extension AIReadiness {
       .init(
         question: "Which AI tools do you work with?",
         answer:
+          // swiftlint:disable:next line_length
           "The ones that fit your work and your budget. The audit compares the options before anything is bought."
       ),
       .init(
         question: "What happens on the free call?",
         answer:
+          // swiftlint:disable:next line_length
           "We talk through how your team uses AI today and whether an audit makes sense. No pitch deck, and no obligation."
       ),
       .init(
