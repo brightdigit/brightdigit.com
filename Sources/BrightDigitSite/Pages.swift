@@ -46,6 +46,8 @@ internal enum Pages {
     switch page.path.string {
     case "services":
       return ServicesBuilder().pageSetup(forPage: page, withContext: context)
+    case "ai-readiness":
+      return AIReadinessBuilder().pageSetup(forPage: page, withContext: context)
     case "contact-us":
       return ContactBuilder().pageSetup(forPage: page, withContext: context)
     case "about-us": return AboutBuilder().pageSetup(forPage: page, withContext: context)
