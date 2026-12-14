@@ -76,11 +76,16 @@ extension AIReadiness {
         Div {
           Span(phase.timeline)
           Span {
+            if let originalPrice = phase.originalPrice {
+              Element(name: "s") { Text(originalPrice) }.class("was")
+              Text(" ")
+            }
             Span(phase.price).class("price")
-            if let suffix = phase.priceSuffix { Text(suffix) }
           }
         }.class("facts")
-        Paragraph(phase.note).class("meta")
+        if let note = phase.note {
+          Paragraph(note).class("meta")
+        }
         if let label = phase.buttonLabel {
           BookingButton(label: label, position: .audit, isWide: true)
         }
@@ -104,7 +109,7 @@ extension AIReadiness {
       Element(name: "section") {
         H2(Copy.testimonialsTitle)
         Div {
-          for testimonial in [Testimonial.daveCIO, .tomAssetHealth, .derekDeJonghe] {
+          for testimonial in [Testimonial.davidSmith, .chrisHart] {
             Element(name: "figure") {
               Element(name: "blockquote") {
                 Paragraph(testimonial.excerpt ?? testimonial.fullQuote)

@@ -448,11 +448,11 @@ body#ai-readiness {
       .lim { @apply ml-2 bg-bellow-500 text-gray-800 rounded px-2 text-xs; }
       h3 { @apply text-2xl font-bold; }
       ul { @apply list-disc pl-5; }
-      .facts { @apply flex flex-col font-bold; }
+      .facts { @apply flex flex-col font-bold; .was { @apply line-through font-normal text-gray-600; } }
     }
     p.track { @apply mt-4 text-lg; a { @apply underline; } }
     .who { @apply grid gap-4 md:grid-cols-3; div { @apply bg-gray-100 rounded-lg p-4; } }
-    .proof { @apply grid gap-6 lg:grid-cols-3; blockquote { @apply mb-2; } }
+    .proof { @apply grid gap-6 md:grid-cols-2; blockquote { @apply mb-2; } }
     .podcast { @apply mt-10 border-t-2 border-gray-100 pt-4; .eps { @apply grid gap-4 md:grid-cols-2; } .ep { @apply border-2 border-gray-100 rounded-lg p-4; a { @apply font-bold underline; } } }
     details { @apply border-b-2 border-gray-100 py-3; summary { @apply font-bold cursor-pointer; } p { @apply mt-2; } }
     section.band { @apply bg-black text-white rounded-lg p-6 mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between; h2 { @apply m-0 text-2xl font-light; } }

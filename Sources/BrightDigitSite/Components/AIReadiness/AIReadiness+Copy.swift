@@ -34,9 +34,9 @@ extension AIReadiness {
     internal let summary: String
     internal let bullets: [String]
     internal let timeline: String
+    internal let originalPrice: String?
     internal let price: String
-    internal let priceSuffix: String?
-    internal let note: String
+    internal let note: String?
     internal let buttonLabel: String?
     internal let isLead: Bool
   }
@@ -71,7 +71,7 @@ extension AIReadiness {
       "Every engagement starts with a free 30-minute call, then the audit. Go further only when it makes sense."
     internal static let phases: [Phase] = [
       .init(
-        eyebrow: "Phase 1 · Audit", tag: "Limited", title: "AI Readiness Audit",
+        eyebrow: "Phase 1 · Audit", tag: "Pilot", title: "AI Readiness Audit",
         summary:
           // swiftlint:disable:next line_length
           "A written report on how your business should use AI, walked through in a readout meeting.",
@@ -80,8 +80,7 @@ extension AIReadiness {
           "Where your data lives, and the risks",
           "A draft usage policy and ranked first moves",
         ],
-        timeline: "1–2 weeks", price: "$[X,XXX]", priceSuffix: " founding rate",
-        note: "Founding-client rate for the first [N] audits.",
+        timeline: "1–2 weeks", originalPrice: "$1,250", price: "Free", note: nil,
         buttonLabel: "Start with an audit", isLead: true
       ),
       .init(
@@ -92,7 +91,7 @@ extension AIReadiness {
           "Shared assistants for 2–3 real workflows",
           "Usage guide and hands-on training",
         ],
-        timeline: "3–4 weeks", price: "Quoted from the audit", priceSuffix: nil,
+        timeline: "3–4 weeks", originalPrice: nil, price: "Quoted from the audit",
         note: "Builds on the audit.", buttonLabel: nil, isLead: false
       ),
       .init(
@@ -103,7 +102,7 @@ extension AIReadiness {
           "New tools reviewed before you buy",
           "Guides and policy kept current",
         ],
-        timeline: "Monthly", price: "Quoted after the audit", priceSuffix: nil,
+        timeline: "Monthly", originalPrice: nil, price: "Quoted after the audit",
         note: "Builds on the audit.", buttonLabel: nil, isLead: false
       ),
     ]

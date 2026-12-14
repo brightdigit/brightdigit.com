@@ -16,10 +16,13 @@ internal final class AIReadinessTests: XCTestCase {
     XCTAssertTrue(html.contains("plausible-event-position=hero"))
   }
 
-  internal func testPriceOnlyNextToFounding() {
+  internal func testPilotAuditPricing() {
     let html = AIReadiness.Phases().render()
-    XCTAssertEqual(html.components(separatedBy: "$[X,XXX]").count - 1, 1)
-    XCTAssertTrue(html.contains("founding rate"))
+    XCTAssertTrue(html.contains("Pilot"))
+    XCTAssertTrue(html.contains("Free"))
+    XCTAssertEqual(html.components(separatedBy: "$1,250").count - 1, 1)
+    XCTAssertTrue(html.contains("<s class=\"was\">$1,250</s>"))
+    XCTAssertFalse(html.contains("Waived"))
     XCTAssertFalse(html.contains("credited"))
   }
 }
