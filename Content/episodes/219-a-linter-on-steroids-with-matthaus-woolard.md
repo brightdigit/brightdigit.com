@@ -1,0 +1,25 @@
+---
+title: A Linter on Steroids with Matthaus Woolard
+date: 2026-12-22 20:18
+description: Matthaus Woolard, co-founder of Nil Coalescing and co-author of <em>Swift Charts Beyond the Basics</em>, joins Leo to talk about building SwiftFairy, a local MCP static-analysis tool for SwiftUI coding agents, and getting real performance out of Swift Charts. <br>Use code <strong>EMPOWER26</strong> at checkout for 20% off SwiftFairy or <em>Swift Charts Beyond the Basics</em> through the new year. <br><strong>Guest</strong>
+featuredImage: https://img.transistorcdn.com/KDHqUmYD2tJiltuK8cd6y4dkGTdNj-UbpewRD3TTRgE/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS83ZDM2/YTFiNDhlYmI1MTk2/ZjkxZmZhYTA1NTNl/MjcxZC5wbmc.jpg
+youtubeID: luCHrz_r9qU
+audioDuration: 2559
+videoDuration: 2559
+podcastID: b9718a3a
+---
+<p>Matthaus Woolard, co-founder of Nil Coalescing and co-author of <em>Swift Charts Beyond the Basics</em>, joins Leo to talk about building SwiftFairy, a local MCP static-analysis tool for SwiftUI coding agents, and getting real performance out of Swift Charts. <br>Use code <strong>EMPOWER26</strong> at checkout for 20% off SwiftFairy or <em>Swift Charts Beyond the Basics</em> through the new year. <br><strong>Guest</strong></p><ul><li><a href="https://nilcoalescing.com/">Nil Coalescing</a></li><li><a href="https://tools.nilcoalescing.com/swiftfairy/">SwiftFairy</a> — 20% off with code <strong>EMPOWER26</strong></li><li><a href="https://books.nilcoalescing.com/swift-charts-beyond-the-basics">Swift Charts Beyond the Basics</a> — 20% off with code <strong>EMPOWER26</strong></li><li><a href="https://books.nilcoalescing.com/">Books by Nil Coalescing</a></li><li><a href="https://github.com/hishnash">Matthaus Woolard on GitHub (@hishnash)</a></li><li><a href="https://mastodon.social/@hishnash">Matthaus Woolard on Mastodon (@hishnash@mastodon.social)</a></li><li><a href="https://bsky.app/profile/hishnash.bsky.social">Matthaus Woolard on Bluesky (@hishnash.bsky.social)</a></li></ul><p><strong>Related Links</strong></p><ul><li><a href="https://github.com/swiftlang/swift-syntax">SwiftSyntax (swiftlang/swift-syntax)</a></li><li><a href="https://github.com/apple/swift-atomics">Swift Atomics (apple/swift-atomics)</a></li><li><a href="https://github.com/brightdigit/SyntaxKit">SyntaxKit (brightdigit/SyntaxKit)</a></li><li><a href="https://developer.apple.com/documentation/charts">Swift Charts Documentation (Apple Developer)</a></li><li><a href="https://developer.apple.com/documentation/charts/lineplot">LinePlot Documentation (Apple Developer)</a></li></ul><p><strong>Related Episodes</strong></p><ul><li><a href="https://www.empowerapps.show/218">Episode 218: Not Accessible by Default with Rob Whitaker</a></li><li><a href="https://www.empowerapps.show/210">Episode 210: Practical Agents with Donny Wals</a></li><li><a href="https://www.empowerapps.show/197">Episode 197: SwiftUI Essentials with Natalia Panferova</a></li></ul><p><strong>Chapters</strong><br></p><ul><li>(00:00) - SwiftFairy &amp; Static View Graphs</li>
+<li>(07:23) - View Styles, Platforms &amp; MCP</li>
+<li>(11:47) - Graph Performance &amp; Leaving SQLite</li>
+<li>(16:49) - Swift Atomics, Mutexes &amp; Agent Workflows</li>
+<li>(26:28) - Swift Charts Foundations &amp; Pitfalls</li>
+<li>(33:58) - Accessibility, Large Datasets &amp; Non-Diffable Closures</li>
+</ul><p><br><strong>Watch</strong><br><a href="https://www.youtube.com/watch?v=luCHrz_r9qU" title="Click here to watch a video of this episode.">Click here to watch a video of this episode.</a><br>
+</p><p><br><strong>Transcript</strong><br><a href="https://share.transistor.fm/s/b9718a3a/transcript" title="Click here to view the episode transcript.">Click here to view the episode transcript.</a><br>
+</p><p><br><strong>Support the Show</strong></p><p><strong>
+  <a href="https://www.patreon.com/brightdigit" rel="payment" title="★ Support this podcast on Patreon ★">★ Support this podcast on Patreon ★</a>
+</strong> </p><p>Thanks to our supporters: <strong>Thanks to our monthly supporters</strong>
+</p><ul>
+  <li>Steven Lipton</li>
+</ul> <br>Welcome new supporters: <p><br><strong>Social Media</strong></p><ul><li><a href="https://www.linkedin.com/in/leogdion/">LinkedIn - @leogdion</a></li><li><a href="https://github.com/brightdigit">GitHub - @brightdigit</a></li><li><a href="https://github.com/leogdion/">GitHub - @leogdion</a></li><li><a href="https://c.im/@leogdion">Mastodon - @leogdion@c.im</a></li><li><a href="http://youtube.com/@brightdigit">YouTube - @brightdigit</a></li><li><a href="https://x.com/leogdion">X - @leogdion</a></li><li><a href="https://x.com/brightdigit">X - @brightdigit</a></li></ul><p><strong>Credits</strong></p><p>Music from <a href="https://filmmusic.io/">https://filmmusic.io</a> "Blippy Trance" by Kevin MacLeod (<a href="https://incompetech.com/">https://incompetech.com</a>) License: CC BY (<a href="http://creativecommons.org/licenses/by/4.0/">http://creativecommons.org/licenses/by/4.0/</a>)</p>
+      
