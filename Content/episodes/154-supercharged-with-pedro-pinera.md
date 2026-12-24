@@ -13,7 +13,7 @@ podcastID: e0ee5618
 <li><a href="https://github.com/pepicrft">Github @pepicrft </a></li>
 <li><a href="https://twitter.com/pepicrft">Twitter @pepicrft</a></li>
 <li><a href="https://www.linkedin.com/in/pedro-pi%C3%B1era-buendia-9765a9125/">LinkedIn @Pedro Piñera</a></li>
-<li><a href="https://mastodon.social/@pepicrft">Mastodon @pepicrft@mastodon.social</a></li>
+<li><a href="https://mastodon.pepicrft.me/@pedro">Mastodon @pedro@mastodon.pepicrft.me</a></li>
 </ul>
 </li></ul><p><b>Related Episodes</b></p><ul>
 <li><a href="https://brightdigit.com/episodes/151-platforms-state-of-union-2023-with-peter-witham">Episode 151 - Platforms State of Union 2023 with Peter Witham</a></li>
