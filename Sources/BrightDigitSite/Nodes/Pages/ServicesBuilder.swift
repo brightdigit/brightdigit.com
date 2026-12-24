@@ -46,6 +46,7 @@ internal struct ServicesBuilder: PageBuilder {
     -> Component
   {
     Services.PageHeader()
+    Services.AIReadinessBanner()
     Services.Boxes()
     Services.ProductsCTASection()
   }

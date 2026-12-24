@@ -41,6 +41,8 @@ public struct Testimonial: Hashable, Comparable, Sendable {
 
   internal let fullQuote: String
   internal let briefQuote: String
+  /// Optional verbatim excerpt (a substring of ``fullQuote``).
+  internal let excerpt: String?
 
   internal let url: URL?
 
@@ -49,6 +51,7 @@ public struct Testimonial: Hashable, Comparable, Sendable {
     fullName: String,
     title: String,
     fullQuote: String,
+    excerpt: String? = nil,
     briefQuote: String? = nil,
     url: URL? = nil
   ) {
@@ -57,6 +60,7 @@ public struct Testimonial: Hashable, Comparable, Sendable {
     self.title = title
     self.fullQuote = fullQuote
     self.briefQuote = briefQuote ?? fullQuote
+    self.excerpt = excerpt
     self.url = url
   }
 

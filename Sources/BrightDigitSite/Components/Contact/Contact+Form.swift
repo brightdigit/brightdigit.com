@@ -65,7 +65,10 @@ extension Contact {
         }
         Div {
           Div {
-            Node.button("Send", .type(.submit))
+            Node.button(
+              "Send", .type(.submit),
+              .class(Strings.Plausible.contactSubmitEventClass)
+            )
           }
         }
       }
