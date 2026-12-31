@@ -132,28 +132,13 @@ jobs:
               BIN_PATH=$(swift build -c release --product brightdigitwg --show-bin-path)
               cp "$BIN_PATH/brightdigitwg" "brightdigitwg-$(uname)-$(arch)"
 
-          - name: Import Mailchimp
-            env:
-                MAILCHIMP_API_KEY: ${{ secrets.MAILCHIMP_API_KEY }}
-                MAILCHIMP_LIST_ID: ${{ secrets.MAILCHIMP_LIST_ID }}
-            run: |
-                echo "Importing Mailchimp..."
-
-                chmod +x ./brightdigitwg-Linux-x86_64
-                ./brightdigitwg-Linux-x86_64 \
-                  import mailchimp \
-                    --mailchimp-api-key=$MAILCHIMP_API_KEY \
-                    --mailchimp-list-id=$MAILCHIMP_LIST_ID \
-                    --export-markdown-directory=Content/newsletters
-
-                echo "Mailchimp import finished."
-
           - name: Import Podcast
             env:
               YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
             run: |
                 echo "Importing Podcast..."
 
+                chmod +x ./brightdigitwg-Linux-x86_64
                 ./brightdigitwg-Linux-x86_64 \
                   import podcast \
                     --youtube-api-key=$YOUTUBE_API_KEY \
@@ -161,10 +146,9 @@ jobs:
 
                     echo "Podcast import finished."
 
-          # The live newsletter source. The MailChimp archive is frozen at #117
-          # and all 132 of its campaigns are already on disk, so the step above
-          # can only ever report "fetching 0 missing" -- issue #118 on ships from
-          # Buttondown, and without this step a new issue was never picked up.
+          # The only newsletter source: issue #118 on ships from Buttondown. The
+          # MailChimp archive is frozen at #117 and already on disk, so this job
+          # does not poll it.
           - name: Import Buttondown
             env:
               # Read by `ButtondownClient.fromEnvironment()`.

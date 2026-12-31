@@ -82,12 +82,12 @@ Tailwind CSS **v4** in CSS-first mode — there is no `tailwind.config.js`. Conf
 
 ### Automated Content Pipeline
 
-CI runs `import mailchimp`, `import podcast`, and `import buttondown` on a six-hour cron (defined in [`.github/workflows/main.yaml`](.github/workflows/main.yaml)). New episodes and newsletters are committed as bot commits — the workflow checkout uses a dedicated SSH deploy key (`CONTENT_DEPLOY_KEY`) rather than `GITHUB_TOKEN`, specifically so the bot's push *does* trigger the CI pipeline and the site redeploys itself. Publishing a podcast episode or newsletter therefore requires zero manual work on the website: it appears on the next cron tick.
+CI runs `import podcast` and `import buttondown` on a six-hour cron (defined in [`.github/workflows/main.yaml`](.github/workflows/main.yaml)). New episodes and newsletters are committed as bot commits — the workflow checkout uses a dedicated SSH deploy key (`CONTENT_DEPLOY_KEY`) rather than `GITHUB_TOKEN`, specifically so the bot's push *does* trigger the CI pipeline and the site redeploys itself. Publishing a podcast episode or newsletter therefore requires zero manual work on the website: it appears on the next cron tick.
 
 ```mermaid
 flowchart LR
     A[Cron Trigger / Workflow] --> B[brightdigitwg CLI]
-    B --> C[import mailchimp / import podcast / import buttondown]
+    B --> C[import podcast / import buttondown]
     C --> D[Generate Content/*.md]
     D --> E[Git Commit & Push via SSH Key]
     E --> F[Trigger CI Deploy Pipeline]
@@ -325,8 +325,8 @@ graph TD
 | `CONTENT_DEPLOY_KEY` | SSH deploy key (write access) enabling bot pushes to re-trigger CI deploys | `automate-content` |
 | `NETLIFY_AUTH_TOKEN` | Authentication token for deploying static output to Netlify | `deploy` |
 | `NETLIFY_PRODUCTION_SITE_ID` | Production site identifier for Netlify CLI deployment | `deploy` |
-| `MAILCHIMP_API_KEY` | API key for fetching historical newsletter campaign archives | `automate-content` |
-| `MAILCHIMP_LIST_ID` | Audience / List ID for Mailchimp newsletter campaign ingestion | `automate-content` |
+| `MAILCHIMP_API_KEY` | API key for fetching historical newsletter campaign archives | Manual `import mailchimp` only |
+| `MAILCHIMP_LIST_ID` | Audience / List ID for Mailchimp newsletter campaign ingestion | Manual `import mailchimp` only |
 | `BUTTONDOWN_API_KEY` | API key for importing newly published Buttondown emails | `automate-content` |
 | `YOUTUBE_API_KEY` | API key for fetching video metadata via YouTube Data API v3 | `automate-content` |
 
